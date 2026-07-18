@@ -1,0 +1,94 @@
+name: zalo
+label: Zalo
+kind: platform
+version: 2.0.0
+description: >
+  Zalo gateway adapter for Hermes Agent, dual mode. Preferred: Zalo Bot
+  API (Telegram-style long-polling, just a bot token from
+  bot.zaloplatforms.com). Legacy: Official Account webhook + CS API with
+  OAuth v4 auto-refresh and optional paid ZNS fallback.
+author: LH Group Media
+requires_env: []
+optional_env:
+  - name: ZALO_BOT_TOKEN
+    description: "PREFERRED: Bot API token (numeric_id:secret) from https://bot.zaloplatforms.com — no OA, no OAuth, no webhook needed"
+    prompt: "Zalo Bot token"
+    url: "https://bot.zaloplatforms.com"
+    password: true
+  - name: ZALO_BOT_WEBHOOK_URL
+    description: "Optional: switch Bot API from long-polling to webhook mode (full public HTTPS URL)"
+    prompt: "Bot webhook URL (or empty for polling)"
+    password: false
+  - name: ZALO_BOT_WEBHOOK_SECRET
+    description: "Optional: secret token to verify X-Bot-Api-Secret-Token on bot webhooks (min 8 chars)"
+    prompt: "Bot webhook secret"
+    password: true
+  - name: ZALO_BOT_API_BASE
+    description: "Override Bot API base URL (default https://bot-api.zapps.me)"
+    prompt: "Bot API base URL"
+    password: false
+  - name: ZALO_APP_ID
+    description: "OA mode: App ID from developers.zalo.me"
+    prompt: "Zalo App ID"
+    url: "https://developers.zalo.me/apps"
+    password: false
+  - name: ZALO_APP_SECRET
+    description: "OA mode: App Secret Key (OAuth refresh + webhook signature verify)"
+    prompt: "Zalo App Secret"
+    password: true
+  - name: ZALO_REFRESH_TOKEN
+    description: "OA mode: initial OAuth v4 refresh token; rotated tokens persist to ~/.hermes/zalo/tokens.json"
+    prompt: "Zalo refresh token"
+    password: true
+  - name: ZALO_ACCESS_TOKEN
+    description: "Initial access token (optional; will be auto-refreshed)"
+    prompt: "Zalo access token (or empty)"
+    password: true
+  - name: ZALO_WEBHOOK_PORT
+    description: "Local port for the webhook HTTP server (default 8647). Put Nginx/HTTPS in front."
+    prompt: "Webhook port"
+    password: false
+  - name: ZALO_WEBHOOK_PATH
+    description: "Webhook URL path (default /zalo/webhook)"
+    prompt: "Webhook path"
+    password: false
+  - name: ZALO_VERIFY_SIGNATURE
+    description: "Verify X-ZEvent-Signature on inbound webhooks (default true)"
+    prompt: "Verify webhook signature (true/false)"
+    password: false
+  - name: ZALO_HOME_CHAT_ID
+    description: "Default Zalo user_id for cron delivery"
+    prompt: "Home chat user_id (or empty)"
+    password: false
+  - name: ZALO_ALLOWED_USERS
+    description: "Comma-separated Zalo user IDs allowed to talk to the bot"
+    prompt: "Allowed users (comma-separated)"
+    password: false
+  - name: ZALO_ALLOW_ALL_USERS
+    description: "Set true to allow anyone messaging the OA (default false)"
+    prompt: "Allow all users (true/false)"
+    password: false
+  - name: ZALO_ZNS_FALLBACK
+    description: "Set true to fall back to paid ZNS template push when the free CS 48h window is closed"
+    prompt: "Enable ZNS fallback (true/false)"
+    password: false
+  - name: ZALO_ZNS_TEMPLATE_ID
+    description: "Approved ZNS template ID (must contain one text param, see ZALO_ZNS_PARAM_KEY)"
+    prompt: "ZNS template ID"
+    password: false
+  - name: ZALO_ZNS_PARAM_KEY
+    description: "Name of the text param inside the ZNS template (default: message)"
+    prompt: "ZNS template param key"
+    password: false
+  - name: ZALO_ZNS_PARAM_MAX_LEN
+    description: "Max length of the text param per template approval (default 200)"
+    prompt: "ZNS param max length"
+    password: false
+  - name: ZALO_ZNS_PHONE_MAP
+    description: "user_id->phone map: inline JSON or path to a JSON file (phones in 84xxxxxxxxx format)"
+    prompt: "ZNS phone map (JSON or file path)"
+    password: false
+  - name: ZALO_ZNS_DEFAULT_PHONE
+    description: "Fallback phone (84xxxxxxxxx) when a user_id is not in the phone map — usually your own number for cron reports"
+    prompt: "ZNS default phone"
+    password: false
